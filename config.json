@@ -1,0 +1,25 @@
+{
+  "target_accounts": [
+    "megsquats",
+    "marisainda",
+    "natalie.907",
+    "soheefit",
+    "thesaiyankiwi",
+    "laraibarra_"
+  ],
+  "target_hashtags": [
+    "womenwhopowerlift",
+    "girlswholift",
+    "sentadilla",
+    "weightlifting"
+  ],
+  "excluded_accounts": [
+    "rj_bull"
+  ],
+  "max_posts_per_source": 3,
+  "max_posts_per_hashtag": 5,
+  "hours_lookback": 24,
+  "top_posts_to_select": 3,
+  "content_ideas": 2,
+  "my_persona": "Soy entrenadora especializada en fuerza para mujeres, powerlifting y levantamiento con barra. Mi tono es técnico pero cercano, motivador y basado en evidencia. Busco aportar tips útiles de técnica o progresión en los comentarios para que las mujeres que lean se interesen en visitar mi perfil."
+}

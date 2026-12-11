@@ -1,0 +1,4 @@
+apify-client==3.6.0
+anthropic==2.20.0
+requests==2.34.2
+python-dotenv==1.2.4
