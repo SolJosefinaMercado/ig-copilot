@@ -2,8 +2,9 @@ name: IG Copilot diario
 
 on:
   schedule:
-    # 12:00 UTC = 9:00 AM en Argentina / Brasil (UTC-3)
-    - cron: "0 12 * * *"
+    # 11:47 UTC = 8:47 AM en Argentina / Brasil (UTC-3). Minuto "raro" a propósito:
+    # GitHub pierde o atrasa más los crons en punto por la carga.
+    - cron: "47 11 * * *"
   workflow_dispatch:
 
 concurrency:
