@@ -56,7 +56,19 @@ Cómo conseguir cada credencial:
    - `TELEGRAM_CHAT_ID`
 3. Andá a **Actions → IG Copilot diario → Run workflow** para probarlo a mano.
 
-Después corre solo todos los días a las 12:00 UTC (9:00 en Argentina/Brasil). GitHub puede demorar unos minutos los cron en horas pico, y desactiva los workflows programados de repos sin actividad por 60 días (se reactivan con un clic).
+## Pedir el informe escribiéndole "informe" al bot
+
+El informe no corre a una hora fija (los horarios programados de GitHub fallaban): se pide desde Telegram. Un Cloudflare Worker gratuito ([trigger/worker.js](trigger/worker.js)) recibe los mensajes del bot y, si vienen de tu chat y dicen `informe`, lanza el workflow. El bot te contesta al instante y el informe llega 2 o 3 minutos después. Mensajes de otras personas se ignoran.
+
+Configuración (una sola vez):
+
+1. **Token de GitHub**: [Settings → Developer settings → Fine-grained tokens → Generate new token](https://github.com/settings/personal-access-tokens/new). Repository access: *Only select repositories* → `ig-copilot`. Permissions → Repository → **Actions: Read and write**. Copiá el token.
+2. **Secreto del webhook**: en la carpeta `ig-copilot`, corré `python trigger/set_webhook.py --secreto`. Genera `WEBHOOK_SECRET` y lo guarda en `.env`.
+3. **Worker**: creá una cuenta gratuita en [Cloudflare](https://dash.cloudflare.com/) → **Workers & Pages → Create → Hello World**, nombralo `ig-copilot-trigger`, **Edit code**, pegá el contenido de `trigger/worker.js` y **Deploy**. En **Settings → Variables and Secrets** agregá, como *Secret*: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `GH_TOKEN` (el del paso 1) y `WEBHOOK_SECRET` (el de `.env`). Copiá la URL del Worker (`https://ig-copilot-trigger.<tu-usuario>.workers.dev`).
+4. **Conectar el bot**: `python trigger/set_webhook.py https://ig-copilot-trigger.<tu-usuario>.workers.dev`.
+5. Escribile `informe` al bot.
+
+Diagnóstico: `python trigger/set_webhook.py --estado` muestra si Telegram tiene errores al avisarle al Worker. Con el webhook activo, la URL `getUpdates` ya no muestra mensajes (para ver el chat id, desconectalo con `--quitar`).
 
 ## Notas
 

@@ -1,10 +1,8 @@
 name: IG Copilot diario
 
 on:
-  schedule:
-    # 11:47 UTC = 8:47 AM en Argentina / Brasil (UTC-3). Minuto "raro" a propósito:
-    # GitHub pierde o atrasa más los crons en punto por la carga.
-    - cron: "47 11 * * *"
+  # Se lanza escribiéndole "informe" al bot de Telegram (ver trigger/)
+  # o a mano desde Actions → Run workflow.
   workflow_dispatch:
 
 concurrency:
